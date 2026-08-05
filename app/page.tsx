@@ -19,24 +19,6 @@ const dateKey = (d = new Date()) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const uid = () => `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
-function splitTasks(raw: string) {
-  const cleaned = raw
-    .replace(/^[嗯啊呃，。\s]+/, "")
-    .replace(/(我(今天|现在)?(要|想)?(做|干)的?事情(有|是)?(很多)?|我要做的是)/g, "")
-    .replace(/[一二三四五六七八九十0-9]+[、.．](?=\S)/g, "。")
-    .replace(/(第一(个)?|第二(个)?|第三(个)?|第四(个)?|第五(个)?)(就是|是)?/g, "。")
-    .replace(/(另外|还有|然后|再加一个任务[:：]?)/g, "。")
-    .replace(/，(一个是|一个要|还要|再)/g, "。");
-
-  let parts = cleaned.split(/[。；;\n]+/).map((part) => part.trim());
-  if (parts.length === 1) {
-    parts = cleaned.split(/，(?=(?:一个是|要|去|看|改|写|投|给|把))/).map((part) => part.trim());
-  }
-  return parts
-    .map((part) => part.replace(/^(一个是|一个要|就是|是|要|需要)\s*/, "").replace(/[，,]+$/, "").trim())
-    .filter((part) => part.length > 1);
-}
-
 function prettyDate() {
   return new Intl.DateTimeFormat("zh-CN", { month: "long", day: "numeric", weekday: "long" }).format(new Date());
 }
@@ -49,6 +31,8 @@ export default function Home() {
   const [loaded, setLoaded] = useState(false);
   const [carryover, setCarryover] = useState<Task[]>([]);
   const [question, setQuestion] = useState<string | null>(null);
+  const [isOrganizing, setIsOrganizing] = useState(false);
+  const [organizeError, setOrganizeError] = useState<string | null>(null);
   const recognition = useRef<SpeechRecognitionLike | null>(null);
   const today = dateKey();
 
@@ -72,6 +56,7 @@ export default function Home() {
   function startListening() {
     setShowInput(true);
     setQuestion(null);
+    setOrganizeError(null);
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SpeechRecognition) {
       setDraft((value) => value || "当前浏览器不支持语音识别，请直接在这里输入任务。");
@@ -103,14 +88,28 @@ export default function Home() {
     setIsListening(false);
   }
 
-  function addDraft() {
-    const items = splitTasks(draft).filter((text) => !text.includes("当前浏览器不支持"));
-    if (!items.length) return;
-    setTasks((current) => [...current, ...items.map((text) => ({ id: uid(), text, done: false, date: today }))]);
-    const vague = items.find((item) => item.length < 6 || /小工具|那个|这个|处理一下|弄一下/.test(item));
-    setQuestion(vague ? `“${vague}”要不要再补充一点？也可以先不管。` : null);
-    setDraft("");
-    setShowInput(false);
+  async function addDraft() {
+    const transcript = draft.trim();
+    if (!transcript || transcript.includes("当前浏览器不支持语音识别")) return;
+    setIsOrganizing(true);
+    setOrganizeError(null);
+    try {
+      const response = await fetch("/api/organize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ transcript, existingTasks: openTasks.map((task) => task.text) }),
+      });
+      const result = await response.json() as { tasks?: string[]; followUp?: string | null; error?: string };
+      if (!response.ok || !result.tasks) throw new Error(result.error || "AI 暂时没有整理成功");
+      setTasks((current) => [...current, ...result.tasks!.map((text) => ({ id: uid(), text, done: false, date: today }))]);
+      setQuestion(result.followUp || null);
+      setDraft("");
+      setShowInput(false);
+    } catch (error) {
+      setOrganizeError(error instanceof Error ? error.message : "AI 暂时没有整理成功");
+    } finally {
+      setIsOrganizing(false);
+    }
   }
 
   function toggleTask(id: string) {
@@ -164,14 +163,14 @@ export default function Home() {
           ))}
         </div>
 
-        {question && <button className="question" onClick={() => { setDraft(""); setShowInput(true); setQuestion(null); }}>↳ {question}</button>}
+        {question && <button className="question" onClick={() => { setDraft(""); setShowInput(true); setQuestion(null); }}>↳ AI 想确认：{question}</button>}
 
         {showInput && (
           <div className={`composer ${isListening ? "listening" : ""}`}>
             <textarea autoFocus value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="你说的内容会出现在这里，也可以直接输入…" />
             <div className="composer-actions">
-              <span>{isListening ? "正在听…" : "说完后确认一下"}</span>
-              <div><button onClick={() => { stopListening(); setShowInput(false); setDraft(""); }}>取消</button><button className="confirm" disabled={!draft.trim()} onClick={addDraft}>确认添加</button></div>
+              <span>{isListening ? "正在听…" : isOrganizing ? "AI 正在整理…" : organizeError || "AI 会帮你整理成清单"}</span>
+              <div><button disabled={isOrganizing} onClick={() => { stopListening(); setShowInput(false); setDraft(""); setOrganizeError(null); }}>取消</button><button className="confirm" disabled={!draft.trim() || isOrganizing} onClick={addDraft}>{isOrganizing ? "整理中…" : "AI 整理"}</button></div>
             </div>
           </div>
         )}
