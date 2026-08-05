@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>随手记｜语音待办</title><meta name="description" content="点一下，说出今天要做的事。"><link rel="stylesheet" href="/styles.css"></head>
+<body><main class="shell"><header><div class="brand"><span class="brand-dot"></span>随手记</div><div class="date" id="date"></div></header><section class="content">
+<div class="title-row"><div><p class="eyebrow">TODAY</p><h1>今天要做什么？</h1></div><span class="count" id="count"></span></div>
+<div id="carry"></div><div class="task-list" id="tasks"></div><div id="question"></div>
+<div class="composer hidden" id="composer"><textarea id="draft" placeholder="你说的内容会出现在这里，也可以直接输入…"></textarea><div class="composer-actions"><span id="status">AI 会帮你整理成清单</span><div><button id="cancel">取消</button><button class="confirm" id="organize">AI 整理</button></div></div></div>
+<div class="voice-wrap"><button class="voice" id="voice" aria-label="开始录音"><span class="mic"><i></i><i></i><i></i></span></button><p id="voiceHint">点一下，告诉我你要做什么</p></div>
+<details class="completed hidden" id="completed"><summary id="completedTitle"></summary><div id="doneTasks"></div></details>
+</section><footer>内容只保存在这台电脑上</footer></main><script src="/app.js"></script></body></html>

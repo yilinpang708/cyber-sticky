@@ -1,0 +1,1 @@
+{"outputDirectory":".","functions":{"api/organize.js":{"maxDuration":30}},"rewrites":[{"source":"/api/organize","destination":"/api/organize.js"}]}
