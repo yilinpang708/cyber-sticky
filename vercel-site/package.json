@@ -1,1 +1,13 @@
-{"name":"suishou-tasks","private":true,"scripts":{"build":"node -e \"console.log('ready')\""}}
+{
+  "name": "suishou-tasks",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "desktop:prepare": "node desktop/prepare.mjs",
+    "desktop:dev": "npm run desktop:prepare && tauri dev",
+    "desktop:build": "npm run desktop:prepare && tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.8.4"
+  }
+}

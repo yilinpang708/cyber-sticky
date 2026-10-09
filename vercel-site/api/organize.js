@@ -17,6 +17,10 @@ const PROMPT = `你是轻量中文待办整理助手。用户内容来自语音�
 只返回 JSON，格式为：{"tasks":["任务1","任务2"],"followUp":null}。`;
 
 export default async function handler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   if (!process.env.ZHIPU_API_KEY) return res.status(503).json({ error: 'AI 服务尚未配置' });
 

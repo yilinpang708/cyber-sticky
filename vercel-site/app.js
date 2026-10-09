@@ -3,6 +3,7 @@ const OLD_KEY='suishou-tasks-v1';
 const CREATE_LOCK_KEY='cyber-sticky-create-lock-v1';
 const COLORS=['yellow','pink','green','blue','white'];
 const COLOR_LABELS={yellow:'淡黄色',pink:'淡粉色',green:'淡绿色',blue:'淡蓝色',white:'白色'};
+const API_URL=window.__TAURI_INTERNALS__?'https://suishou-tasks.vercel.app/api/organize':'/api/organize';
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const id=()=>`${Date.now()}-${Math.random().toString(36).slice(2) }`;
 const $=s=>document.querySelector(s);
@@ -54,7 +55,7 @@ function setStatus(noteId,text){const el=document.querySelector(`[data-status="$
 function setListening(noteId,v){listening=v;document.querySelectorAll('.voice').forEach(b=>b.classList.remove('active'));if(v)document.querySelector(`[data-action="voice"][data-note="${noteId}"]`)?.classList.add('active');const hint=document.querySelector(`[data-voice-hint="${noteId}"]`);if(hint)hint.textContent=v?'再点一下停止':'今天要做啥？';setStatus(noteId,v?'正在听…':'AI 会帮你整理成清单')}
 function stopVoice(){recognition?.stop();recognition=null;if(activeNoteId)setListening(activeNoteId,false)}
 function startVoice(noteId){showComposer(noteId);const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){setStatus(noteId,'当前浏览器不支持语音，请直接输入');return}if(listening)stopVoice();const draft=document.querySelector(`[data-draft="${noteId}"]`);recognition=new SR();let final=draft.value;recognition.lang='zh-CN';recognition.continuous=true;recognition.interimResults=true;recognition.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const text=e.results[i][0].transcript;e.results[i].isFinal?final+=text:interim+=text}draft.value=final+interim};recognition.onend=()=>setListening(noteId,false);recognition.onerror=()=>setListening(noteId,false);recognition.start();activeNoteId=noteId;setListening(noteId,true)}
-async function organize(noteId,btn){const n=note(noteId);const draft=document.querySelector(`[data-draft="${noteId}"]`);const transcript=draft?.value.trim();if(!n||!transcript)return;stopVoice();btn.disabled=true;btn.textContent='整理中…';setStatus(noteId,'AI 正在理解…');try{const current=n.tasks.filter(t=>t.date===today()&&!t.done).map(t=>t.text);const res=await fetch('/api/organize',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({transcript,existingTasks:current})});const out=await res.json();if(!res.ok)throw new Error(out.error||'AI 暂时没有整理成功');n.tasks.push(...out.tasks.map(text=>({id:id(),text,done:false,date:today()})));save();showComposer(noteId);hideComposer(noteId);if(out.followUp){const q=document.querySelector(`[data-question="${noteId}"]`);if(q)q.innerHTML=`<button data-action="follow" data-note="${noteId}">↳ AI 想确认：${escapeHtml(out.followUp)}</button>`}}catch(e){setStatus(noteId,e.message)}finally{btn.disabled=false;btn.textContent='AI 整理'}}
+async function organize(noteId,btn){const n=note(noteId);const draft=document.querySelector(`[data-draft="${noteId}"]`);const transcript=draft?.value.trim();if(!n||!transcript)return;stopVoice();btn.disabled=true;btn.textContent='整理中…';setStatus(noteId,'AI 正在理解…');try{const current=n.tasks.filter(t=>t.date===today()&&!t.done).map(t=>t.text);const res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({transcript,existingTasks:current})});const out=await res.json();if(!res.ok)throw new Error(out.error||'AI 暂时没有整理成功');n.tasks.push(...out.tasks.map(text=>({id:id(),text,done:false,date:today()})));save();showComposer(noteId);hideComposer(noteId);if(out.followUp){const q=document.querySelector(`[data-question="${noteId}"]`);if(q)q.innerHTML=`<button data-action="follow" data-note="${noteId}">↳ AI 想确认：${escapeHtml(out.followUp)}</button>`}}catch(e){setStatus(noteId,e.message)}finally{btn.disabled=false;btn.textContent='AI 整理'}}
 function addNote(x,y){
  const now=Date.now();
  if(document.querySelectorAll('.note').length===0&&notes.length===0)localStorage.setItem(KEY,'[]');
@@ -119,3 +120,12 @@ document.addEventListener('mouseup',()=>{if(press){clearTimeout(press.timer);pre
 document.addEventListener('touchend',()=>{if(press){clearTimeout(press.timer);press=null}createPressLocked=false;$('#pressRing').classList.add('hidden')});
 
 load();render();
+
+// The desktop app emits this event when Option + Space is pressed.
+if(window.__TAURI__?.event){
+ window.__TAURI__.event.listen('quick-create',()=>{
+  const c=$('#canvas').getBoundingClientRect();
+  const n=addNote(c.left+c.width/2,c.top+c.height/2);
+  if(n)setTimeout(()=>document.querySelector(`[data-action="voice"][data-note="${n.id}"]`)?.focus(),0);
+ });
+}

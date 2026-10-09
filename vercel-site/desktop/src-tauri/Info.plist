@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Cyber Sticky 使用麦克风记录你说出的待办事项。</string>
+  <key>NSSpeechRecognitionUsageDescription</key>
+  <string>Cyber Sticky 使用语音识别将你的话转换成待办文字。</string>
+</dict>
+</plist>
+
