@@ -3,6 +3,11 @@
   "identifier": "default",
   "description": "Permissions for the Cyber Sticky main window",
   "windows": ["main"],
-  "permissions": ["core:default"]
+  "permissions": [
+    "core:default",
+    {
+      "identifier": "http:default",
+      "allow": [{ "url": "https://suishou-tasks.vercel.app/api/organize" }]
+    }
+  ]
 }
-
