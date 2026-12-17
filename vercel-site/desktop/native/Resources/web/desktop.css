@@ -1,0 +1,10 @@
+html,body { background:transparent!important; overflow:hidden!important; }
+.desktop-note .topbar { display:none; }
+.desktop-note .canvas { position:absolute!important; inset:0!important; overflow:visible; }
+.desktop-note .note { position:absolute!important; left:18px!important; top:10px!important; width:calc(100vw - 36px)!important; height:calc(100vh - 48px)!important; min-height:0!important; max-height:none!important; margin:0!important; }
+.desktop-note .note-head { height:22px; }
+.desktop-note .note-body { overflow:auto; }
+.desktop-note .color-menu { left:24px!important; top:38px!important; }
+.desktop-note .toast { bottom:12px; max-width:95%; white-space:nowrap; font-size:11px; }
+.desktop-note .resize-grip { position:fixed; right:21px; bottom:41px; width:16px; height:16px; cursor:nwse-resize; z-index:50; opacity:.25; background:linear-gradient(135deg,transparent 50%,#6b622d 51%,#6b622d 56%,transparent 57%,transparent 68%,#6b622d 69%,#6b622d 74%,transparent 75%); }
+.desktop-board { background:#ecebe4!important; }

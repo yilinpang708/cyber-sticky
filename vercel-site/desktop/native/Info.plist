@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>Cyber Sticky</string>
+<key>CFBundleDisplayName</key><string>Cyber Sticky</string>
+<key>CFBundleIdentifier</key><string>com.pangyilin.cybersticky.desktop</string>
+<key>CFBundleExecutable</key><string>CyberSticky</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>2.3.0</string>
+<key>CFBundleVersion</key><string>6</string>
+<key>CFBundleURLTypes</key><array><dict><key>CFBundleURLName</key><string>com.pangyilin.cybersticky.create</string><key>CFBundleURLSchemes</key><array><string>cybersticky</string></array></dict></array>
+<key>LSMinimumSystemVersion</key><string>12.0</string>
+<key>LSUIElement</key><true/>
+<key>NSMicrophoneUsageDescription</key><string>将你说出的待办事项记录到便利贴中。</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>将你的语音转换为文字，再由 AI 整理任务。</string>
+<key>NSHighResolutionCapable</key><true/>
+</dict></plist>

@@ -4,6 +4,28 @@ Cyber Sticky 是一个语音驱动的赛博便利贴待办工具。它把网页�
 
 在线体验：<https://suishou-tasks.vercel.app/>
 
+## macOS 桌面版 · 2.3.0
+
+[下载安装包（DMG）](https://github.com/yilinpang708/cyber-sticky/raw/refs/heads/main/downloads/Cyber-Sticky-2.3.0-macOS-arm64.dmg) · [桌面版源码和构建说明](vercel-site/desktop/native/)
+
+适用 Apple 芯片、macOS 26 及以上。打开 DMG，将 Cyber Sticky 拖到「应用程序」。这是本地开发签名的测试版，未经 Apple 公证，macOS 可能阻止打开。不想安装可以直接体验网页版。
+
+- 按住纸面空白处拖动；左下角向右上滑动撕掉，右下角缩放。
+- 按 Option + 空格在鼠标处新建。再次打开 App 可显示便签。
+- 可选：给 Cyber Sticky 授予辅助功能权限后，在桌面空白处长按 1 秒，橙色光环随计时扩大。更新后可能需要重新授权。
+
+便签保存在本机，与网页版分开。点击「AI 整理」会将输入文字和本张便签当天未完成的任务发送至项目后端，由智谱 GLM 处理。
+
+DMG SHA-256：`f4c5b69eb1dcc23bcf45cd37ae4a8f83bd5d22c18c27085fbb40c0902c1bf65c`
+
+## 产品演示
+
+[![Cyber Sticky 产品演示：语音输入与 AI 待办整理](https://pangyilin.com/media/cyber-sticky-poster.jpg)](https://pangyilin.com/#cyber-sticky-demo)
+
+[▶ 观看演示（2 分 43 秒）](https://pangyilin.com/#cyber-sticky-demo) · [直接打开视频](https://pangyilin.com/media/cyber-sticky-demo.mp4)
+
+点击封面即可在个人作品集中观看实际操作：把随口说出的内容交给 AI，整理成便利贴上的待办清单。
+
 ## 项目定位
 
 这是一个面向个人效率场景的小型 AI 产品 Demo。它不是传统的重型待办应用，而是更像一张可以停在屏幕角落的“赛博便利贴”：轻、快、随手、低负担。
@@ -41,7 +63,7 @@ Cyber Sticky 是一个语音驱动的赛博便利贴待办工具。它把网页�
 
 ### 4. 桌面角落使用
 
-产品形态刻意保持克制，目标是未来可以演进成一个常驻屏幕角落的小工具，而不是又一个复杂的任务管理系统。
+macOS 桌面版以独立的无边框窗口显示便签，无需一直打开浏览器。
 
 ## 技术实现
 
@@ -50,7 +72,7 @@ Cyber Sticky 是一个语音驱动的赛博便利贴待办工具。它把网页�
 - Vercel Serverless Function：后端 AI 整理接口
 - 智谱 GLM API：语义理解与待办整理
 - Peel.js：便利贴撕除动画
-- localStorage：本地保存用户数据
+- localStorage：网页版本地保存；Swift、AppKit 和 WKWebView：桌面交互与本地 JSON 存储
 
 ## 设计取舍
 
@@ -68,8 +90,7 @@ Cyber Sticky 是一个语音驱动的赛博便利贴待办工具。它把网页�
 - 增加更多便利贴形态，例如小长条便签
 - 补充产品 PRD 和设计说明
 - 优化移动端体验
-- 将作品包装进个人作品集网站
-- 探索桌面 App / PWA 形态
+- 改进桌面版安装与权限引导
 
 ## 适合展示的能力点
 

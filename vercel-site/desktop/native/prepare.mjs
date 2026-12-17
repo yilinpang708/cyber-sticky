@@ -1,0 +1,12 @@
+import {readFile,writeFile,copyFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+const root=fileURLToPath(new URL('.',import.meta.url));
+const web=root+'Resources/web/';
+const source=process.argv[2] || fileURLToPath(new URL('../../',import.meta.url));
+for(const file of ['index.html','app.js','styles.css','peel.js','peel.css'])await copyFile(source+'/'+file,web+file);
+let html=await readFile(web+'index.html','utf8');
+html=html.replaceAll('href="/','href="./').replaceAll('src="/','src="./');
+html=html.replace('</head>','<link rel="stylesheet" href="desktop.css"></head>');
+html=html.replace('<script src="./app.js','<script src="desktop-network.js"></script><script src="./app.js');
+html=html.replace('</body>','<script src="desktop.js"></script></body>');
+await writeFile(web+'index.html',html);
