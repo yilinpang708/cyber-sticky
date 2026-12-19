@@ -1,7 +1,9 @@
+.desktop-note .peel-stage .note { margin:0!important; }
 html,body { background:transparent!important; overflow:hidden!important; }
 .desktop-note .topbar { display:none; }
 .desktop-note .canvas { position:absolute!important; inset:0!important; overflow:visible; }
-.desktop-note .note { position:absolute!important; left:18px!important; top:10px!important; width:calc(100vw - 36px)!important; height:calc(100vh - 48px)!important; min-height:0!important; max-height:none!important; margin:0!important; }
+/* Only the canvas needs window insets. The peel clone is already positioned. */
+.desktop-note .canvas > .note { position:absolute!important; left:18px!important; top:10px!important; width:calc(100vw - 36px)!important; height:calc(100vh - 48px)!important; min-height:0!important; max-height:none!important; margin:0!important; }
 .desktop-note .note-head { height:22px; }
 .desktop-note .note-body { overflow:auto; }
 .desktop-note .color-menu { left:24px!important; top:38px!important; }
