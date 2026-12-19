@@ -55,6 +55,10 @@ final class WebHost: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
         self.app = app
         id = note?.id
         let config = WKWebViewConfiguration()
+        if app.firstRun && note != nil {
+            config.userContentController.addUserScript(WKUserScript(source:"window.showWelcome=true",injectionTime:.atDocumentStart,forMainFrameOnly:true))
+            app.firstRun=false
+        }
         config.websiteDataStore = app.testing ? .nonPersistent() : .default()
         let noteJSON = app.json(app.notes)
         let idJSON = note.map { app.json($0.id) } ?? "null"
@@ -130,6 +134,7 @@ final class DesktopApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
     var raised = Set<String>()
     var lastDesktopPoint: NSPoint?
     var appReady = false
+    var firstRun = false
     var pendingCreates: [NSPoint] = []
     var manipulation: (host:WebHost,point:NSPoint,frame:NSRect,resize:Bool)?
     var hidden = false
@@ -161,7 +166,10 @@ final class DesktopApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
                     return
                 }
                 notes=restored
-            } else { notes=migrateOldApp() }
+            } else {
+                notes=migrateOldApp()
+                firstRun=notes.isEmpty && pendingCreates.isEmpty
+            }
         }
         buildMenu()
         for index in notes.indices { notes[index] = visible(notes[index]); openNote(notes[index]) }

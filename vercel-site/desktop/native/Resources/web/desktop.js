@@ -3,12 +3,29 @@
  const scope = window.desktopNoteId;
  document.body.classList.add(scope ? 'desktop-note' : 'desktop-board');
  const originalRender = render;
+ const dismiss=()=>{
+  window.showWelcome=false;
+  document.querySelector('.welcome')?.remove();
+ };
+ document.addEventListener('click',e=>{
+  if(e.target.closest('.voice,.welcome-close'))dismiss();
+ },true);
  let applied = false;
  let restore = false;
  document.addEventListener('click', e=>{if(e.target.closest('#undoDelete'))restore=true;},true);
  render = () => {
   if (scope) $('#canvas').innerHTML = notes.filter(n => n.id === scope).map(renderNote).join('');
   else originalRender();
+  if(!notes.length || notes[0].tasks.length) dismiss();
+  if(scope && window.showWelcome){
+   document.querySelector('.note-body')?.insertAdjacentHTML('afterbegin',
+    '<section class="welcome"><button class="welcome-close" aria-label="关闭教学">×</button>'+
+    '<strong>你好，Cyber Sticky</strong>'+
+    '点下方圆钮，说出待办，再点「AI 整理」。<br>'+
+    '按 ⌥ 空格新建，或授权后长按桌面 1 秒。<br>'+
+    '拖动空白处移动，右键换色。<br>'+
+    '从左下角滑向右上角，撕掉这张便签。</section>');
+  }
  };
  const persist = () => {
   localStorage.setItem(KEY, JSON.stringify(notes));

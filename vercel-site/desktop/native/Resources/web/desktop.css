@@ -8,3 +8,6 @@ html,body { background:transparent!important; overflow:hidden!important; }
 .desktop-note .toast { bottom:12px; max-width:95%; white-space:nowrap; font-size:11px; }
 .desktop-note .resize-grip { position:fixed; right:21px; bottom:41px; width:16px; height:16px; cursor:nwse-resize; z-index:50; opacity:.25; background:linear-gradient(135deg,transparent 50%,#6b622d 51%,#6b622d 56%,transparent 57%,transparent 68%,#6b622d 69%,#6b622d 74%,transparent 75%); }
 .desktop-board { background:#ecebe4!important; }
+.welcome { margin:4px 3px 12px; font-size:13px; line-height:2.15; user-select:none; cursor:grab; }
+.welcome strong { display:block; font-size:19px; margin-bottom:9px; }
+.welcome-close { float:right; background:none; border:0; font-size:20px; padding:5px; cursor:pointer; }
