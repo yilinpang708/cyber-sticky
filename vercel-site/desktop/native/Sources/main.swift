@@ -588,13 +588,14 @@ final class DesktopApp: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
     func organize(_ body:[String:Any],host:WebHost) {
         guard let token=body["token"] as? String,let payload=body["body"],let data=try? JSONSerialization.data(withJSONObject:payload) else{return}
-        var request=URLRequest(url:URL(string:"https://suishou-tasks.vercel.app/api/organize")!);request.httpMethod="POST";request.httpBody=data;request.setValue("application/json",forHTTPHeaderField:"Content-Type");request.timeoutInterval=45
+        var request=URLRequest(url:URL(string:"https://api.pangyilin.com/api/organize")!);request.httpMethod="POST";request.httpBody=data;request.setValue("application/json",forHTTPHeaderField:"Content-Type");request.timeoutInterval=22
         URLSession.shared.dataTask(with:request) { [weak self,weak host] data,response,error in
             guard let self=self,let host=host else{return}
+            let status=(response as? HTTPURLResponse)?.statusCode ?? 503
             let ok=error==nil && (response as? HTTPURLResponse)?.statusCode==200
             let object=(data.flatMap{try? JSONSerialization.jsonObject(with:$0)} as? [String:Any]) ?? ["error":error?.localizedDescription ?? "AI 暂时没有整理成功"]
             let text=String(data:(try? JSONSerialization.data(withJSONObject:object)) ?? Data("{}".utf8),encoding:.utf8)!
-            DispatchQueue.main.async { host.web.evaluateJavaScript("window.desktopResponse(\(self.json(token)),\(ok),\(text))",completionHandler:nil) }
+            DispatchQueue.main.async { host.web.evaluateJavaScript("window.desktopResponse(\(self.json(token)),\(ok),\(text),\(status))",completionHandler:nil) }
         }.resume()
     }
     func startSpeech(_ host:WebHost) {

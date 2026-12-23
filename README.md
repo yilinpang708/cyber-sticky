@@ -2,11 +2,13 @@
 
 Cyber Sticky 是一个语音驱动的赛博便利贴待办工具。它把网页做成类似桌面便利贴的形态，让用户可以随手创建便签、语音记录今天要做的事，并用 AI 把口语内容整理成简洁的待办清单。
 
-在线体验：<https://suishou-tasks.vercel.app/>
+在线体验（阿里云测试站）：<https://test.pangyilin.com/sticky/>
 
-## macOS 桌面版 · 2.4.1
+2.4.2 使用阿里云 AI 接口。遇到网络错误或网关超时会自动重试一次。
 
-[下载安装包（DMG）](https://github.com/yilinpang708/cyber-sticky/raw/refs/heads/main/downloads/Cyber-Sticky-2.4.1-macOS-arm64.dmg) · [一页安装指南](downloads/Cyber-Sticky-Guide.pdf) · [桌面版源码和构建说明](vercel-site/desktop/native/)
+## macOS 桌面版 · 2.4.2
+
+[下载安装包（DMG）](https://github.com/yilinpang708/cyber-sticky/raw/refs/heads/main/downloads/Cyber-Sticky-2.4.2-macOS-arm64.dmg) · [一页安装指南](downloads/Cyber-Sticky-Guide.pdf) · [桌面版源码和构建说明](vercel-site/desktop/native/)
 
 适用 Apple 芯片、macOS 26 及以上。打开 DMG，将 Cyber Sticky 拖到「应用程序」。这是本地开发签名的测试版，未经 Apple 公证，macOS 可能阻止打开。不想安装可以直接体验网页版。
 
@@ -17,7 +19,7 @@ Cyber Sticky 是一个语音驱动的赛博便利贴待办工具。它把网页�
 
 便签保存在本机，与网页版分开。点击「AI 整理」会将输入文字和本张便签当天未完成的任务发送至项目后端，由智谱 GLM 处理。
 
-DMG SHA-256：`42d834a41ad0c7ea384c1cb870fbd3a74f26f744f59c82c89e3c039c65c2c0f6`
+DMG SHA-256：`ea2d44db031bcde9fe93c7067af36d4ad2e61c5a0aef34bf37e59c4f5d3ab7c4`
 
 ## 产品演示
 

@@ -3,8 +3,22 @@ const OLD_KEY='suishou-tasks-v1';
 const CREATE_LOCK_KEY='cyber-sticky-create-lock-v1';
 const COLORS=['yellow','pink','green','blue','white'];
 const COLOR_LABELS={yellow:'淡黄色',pink:'淡粉色',green:'淡绿色',blue:'淡蓝色',white:'白色'};
-const API_URL=window.__TAURI_INTERNALS__?'https://suishou-tasks.vercel.app/api/organize':'/api/organize';
-const appFetch=window.__TAURI__?.http?.fetch?.bind(window.__TAURI__.http)||window.fetch.bind(window);
+const API_URL='https://api.pangyilin.com/api/organize';
+const send=window.__TAURI__?.http?.fetch?.bind(window.__TAURI__.http)||window.fetch.bind(window);
+async function appFetch(url, options){
+  for(let attempt=0;attempt<2;attempt++){
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),22000);
+    try{
+      const res=await send(url,{...options,signal:controller.signal});
+      if(![502,503,504].includes(res.status))return res;
+    }catch(err){
+      if(err.name!=='AbortError'&&err.name!=='TypeError')throw err;
+    }finally{clearTimeout(timer)}
+    if(!attempt)await new Promise(resolve=>setTimeout(resolve,900));
+  }
+  throw new Error('网络或 AI 服务暂时不可用，原文已保留，请重试');
+}
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const id=()=>`${Date.now()}-${Math.random().toString(36).slice(2) }`;
 const $=s=>document.querySelector(s);

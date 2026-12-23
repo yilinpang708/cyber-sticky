@@ -53,9 +53,9 @@
   return Promise.reject(new Error('不支持的网络请求'));
  };
  window.desktopRequests = {};
- window.desktopResponse = (token,ok,data) => {
+ window.desktopResponse = (token,ok,data,status) => {
   const p=window.desktopRequests[token];if(!p)return;delete window.desktopRequests[token];
-  p.resolve({ok,json:async()=>data});
+  p.resolve({ok,status,json:async()=>data});
  };
  // Capture is explicitly started and stopped by the original voice button.
  class NativeRecognition {
